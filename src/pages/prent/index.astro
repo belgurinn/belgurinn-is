@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ImageCard from '../../components/ImageCard.astro';
+import { products, sizes } from '../../data/products';
+import { formatPrice } from '../../scripts/price';
+const from = `frá ${formatPrice(Math.min(...sizes.map((s) => s.price)))}`;
+---
+<Base title="Prent" description="Ljósmyndir og prenthönnun, prentað eftir pöntun á vandaðan pappír.">
+  <section class="card">
+    <p class="eyebrow">Ljósmyndir — Prentverk</p>
+    <h1 class="display">Prent</h1>
+    <p class="lead">Ljósmyndir og prenthönnun, prentað eftir pöntun á vandaðan pappír og sent upprúllað.</p>
+    <ul>
+      {products.map((p) => <ImageCard title={p.title} kind={p.kind} photo={p.photo} href={`/prent/${p.slug}`} price={from} />)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  section { padding: 38px var(--gap) var(--gap); }
+  h1 { margin-top: 14px; }
+  .lead { max-width: 677px; margin: 16px 0 46px; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  @media (max-width: 900px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

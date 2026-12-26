@@ -1,3 +1,10 @@
+/** Prices in ISK, the same for every print. */
+export const sizes = [
+  { id: 'a5', name: 'A5', dimensions: '14,8 × 21 cm', price: 5000 },
+  { id: 'a4', name: 'A4', dimensions: '21 × 29,7 cm', price: 9000 },
+  { id: 'a3', name: 'A3', dimensions: '29,7 × 42 cm', price: 12000 },
+];
+
 export type Product = {
   slug: string;
   title: string;

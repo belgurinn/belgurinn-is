@@ -1,7 +1,7 @@
 ---
 import Photo from './Photo.astro';
-interface Props { title: string; kind: string; photo: string; wide?: boolean }
-const { title, kind, photo, wide = false } = Astro.props;
+interface Props { title: string; kind: string; photo: string; wide?: boolean; href?: string; price?: string }
+const { title, kind, photo, wide = false, href, price } = Astro.props;
 ---
 <li class:list={['image-card', { wide }]}>
   <Photo
@@ -9,8 +9,8 @@ const { title, kind, photo, wide = false } = Astro.props;
     sizes={wide ? '(max-width: 800px) 90vw, 656px' : '(max-width: 560px) 90vw, (max-width: 1100px) 45vw, 308px'}
   />
   <div class="text">
-    <h3>{title}</h3>
-    <p>{kind}</p>
+    <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+    <p>{kind}{price && ` — ${price}`}</p>
   </div>
 </li>
 
@@ -39,5 +39,12 @@ const { title, kind, photo, wide = false } = Astro.props;
     gap: 8px;
   }
   h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.2; }
+  a { text-decoration: none; }
+  a::before { content: ''; position: absolute; inset: -400px -24px -16px; }
+  .image-card:has(a) :global(img.photo) { transition: transform 0.3s; }
+  .image-card:has(a):hover :global(img.photo) { transform: scale(1.04); }
+  .image-card:has(a:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+  a:focus-visible { outline: 0; }
+  @media (prefers-reduced-motion: reduce) { .image-card :global(img.photo) { transition: none !important; } }
   p { font-size: 1.125rem; line-height: 22px; }
 </style>

@@ -52,12 +52,12 @@ import { projects } from '../data/projects';
     id="prent"
     eyebrow="Ljósmyndir — Prentverk"
     title="Prent"
-    text="Ljósmyndir og prenthönnun, prentað eftir pöntun á vandaðan pappír og sent upprúllað eða í ramma."
+    text="Ljósmyndir og prenthönnun, prentað eftir pöntun á vandaðan pappír og sent upprúllað."
     href="/prent"
     cta="Skoða prent"
   >
     <ul class="prints">
-      {featured.map((p) => <ImageCard title={p.title} kind={p.kind} photo={p.photo} />)}
+      {featured.map((p) => <ImageCard title={p.title} kind={p.kind} photo={p.photo} href={`/prent/${p.slug}`} />)}
     </ul>
   </Section>
 

@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Photo from '../../components/Photo.astro';
+import { products, sizes, type Product } from '../../data/products';
+import { formatPrice } from '../../scripts/price';
+
+export const getStaticPaths = () =>
+  products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+const { product } = Astro.props as { product: Product };
+---
+<Base title={product.title} description={`${product.title} — ${product.kind}. Prentað eftir pöntun í A5, A4 eða A3.`}>
+  <article class="card">
+    <div class="picture">
+      <Photo name={product.photo} alt={product.title} sizes="(max-width: 900px) 95vw, 800px" widths={[400, 800, 1200, 1600]} eager />
+    </div>
+    <div class="details">
+      <p class="eyebrow"><a href="/prent">Prent</a> — {product.kind}</p>
+      <h1 class="display">{product.title}</h1>
+      <p class="lead">Prentað eftir pöntun á vandaðan pappír og sent upprúllað.</p>
+      <form data-slug={product.slug}>
+        <fieldset>
+          <legend>Stærð</legend>
+          {sizes.map((s, i) => (
+            <label>
+              <input type="radio" name="size" value={s.id} checked={i === 0} />
+              <span><strong>{s.name}</strong> {s.dimensions}</span>
+              <strong>{formatPrice(s.price)}</strong>
+            </label>
+          ))}
+        </fieldset>
+        <div class="buy">
+          <label class="quantity">Fjöldi
+            <select name="quantity">{[1, 2, 3, 4, 5].map((n) => <option>{n}</option>)}</select>
+          </label>
+          <Button type="submit">Setja í körfu</Button>
+        </div>
+        <p class="added" role="status"></p>
+        <p class="go" hidden><a href="/karfa">Skoða körfu</a></p>
+      </form>
+      <p class="shipping">Sent með Dropp innanlands. Sendingarkostnaður bætist við.</p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { addToCart, getCart, MAX } from '../../scripts/cart';
+  const form = document.querySelector<HTMLFormElement>('form[data-slug]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const size = String(data.get('size'));
+    const key = `${form.dataset.slug}:${size}`;
+    const wanted = (getCart()[key] ?? 0) + Number(data.get('quantity'));
+    addToCart(key, Number(data.get('quantity')));
+    form.querySelector('.added')!.textContent = wanted > MAX
+      ? `Hámark ${MAX} stykki af hverri stærð.`
+      : `Komið í körfuna: ${data.get('quantity')} × ${size.toUpperCase()}`;
+    form.querySelector<HTMLElement>('.go')!.hidden = false;
+  });
+</script>
+
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 843fr) minmax(0, 549fr); padding: var(--gap); gap: var(--gap); }
+  .picture { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--paper); align-self: start; }
+  .picture :global(img.photo) { object-fit: contain; }
+  h1 { margin-top: 14px; }
+  .lead { margin: 16px 0 28px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+  legend { padding: 0 0 12px; font-size: 1.125rem; font-weight: 900; }
+  fieldset label {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    border: 2px solid #dcdad4; border-radius: var(--radius-small); font-size: 1.125rem; cursor: pointer;
+  }
+  fieldset label:has(:checked) { border-color: var(--ink); }
+  fieldset label:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
+  fieldset label > strong { margin-left: auto; white-space: nowrap; }
+  input { width: 20px; height: 20px; margin: 0; accent-color: var(--red); flex: none; }
+  .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 24px 0 12px; }
+  .quantity { font-size: 1.125rem; font-weight: 900; }
+  select { margin-left: 8px; padding: 8px 12px; border: 2px solid #dcdad4; border-radius: var(--radius-small); background: #fff; color: #000; font: inherit; }
+  .added { min-height: 1.5em; font-weight: 700; }
+  .shipping { margin-top: 20px; line-height: 1.5; }
+  @media (max-width: 900px) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>

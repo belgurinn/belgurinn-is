@@ -1,12 +1,16 @@
 ---
-interface Props { href: string; dark?: boolean; label?: string }
-const { href, dark = false, label } = Astro.props;
+interface Props { href?: string; dark?: boolean; label?: string; [attr: string]: unknown }
+const { href, dark = false, label, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
-<a class:list={['button', { dark }]} href={href} aria-label={label}><slot /></a>
+<Tag class:list={['button', { dark }]} href={href} aria-label={label} {...rest}><slot /></Tag>
 
 <style>
   .button {
     display: inline-block;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
     padding: 9px 24px 8px;
     border-radius: var(--radius-small);
     background: var(--red);
@@ -20,6 +24,7 @@ const { href, dark = false, label } = Astro.props;
     transition: background-color 0.15s;
   }
   .button:hover { background: var(--red-dark); }
+  .button:disabled { background: #6b6b73; cursor: not-allowed; }
   .dark { background: var(--ink); }
   .dark:hover { background: #3a3a46; }
 </style>

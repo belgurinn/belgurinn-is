@@ -29,7 +29,7 @@ const {
           <a href="/vefsidugerd">Vefsíðugerð</a>
           <a href="/um-mig">Um mig</a>
         </nav>
-        <Button href="/karfa" dark>Karfa — 0</Button>
+        <Button href="/karfa" dark>Karfa — <span data-cart-count>0</span></Button>
       </header>
       <main id="efni"><slot /></main>
       <footer class="card bar">
@@ -41,6 +41,11 @@ const {
         </div>
       </footer>
     </div>
+    <script>
+      import { onCartChange, cartCount } from '../scripts/cart';
+      const el = document.querySelector('[data-cart-count]')!;
+      onCartChange(() => { el.textContent = String(cartCount()); });
+    </script>
   </body>
 </html>
 
