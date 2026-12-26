@@ -1,0 +1,43 @@
+---
+import Photo from './Photo.astro';
+interface Props { title: string; kind: string; photo: string; wide?: boolean }
+const { title, kind, photo, wide = false } = Astro.props;
+---
+<li class:list={['image-card', { wide }]}>
+  <Photo
+    name={photo}
+    sizes={wide ? '(max-width: 800px) 90vw, 656px' : '(max-width: 560px) 90vw, (max-width: 1100px) 45vw, 308px'}
+  />
+  <div class="text">
+    <h3>{title}</h3>
+    <p>{kind}</p>
+  </div>
+</li>
+
+<style>
+  .image-card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: #fff;
+  }
+  .wide { aspect-ratio: 656 / 308; min-height: 240px; width: 100%; }
+  .image-card::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(#1d1d2400, var(--ink));
+  }
+  .text {
+    position: absolute;
+    z-index: 1;
+    inset: auto 24px 16px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.2; }
+  p { font-size: 1.125rem; line-height: 22px; }
+</style>

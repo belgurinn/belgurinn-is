@@ -1,0 +1,31 @@
+---
+// Temporary pages so that no link on the homepage is dead.
+// Replace each one with its own file in src/pages as it gets built.
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+
+export function getStaticPaths() {
+  const soon = 'Þessi síða er í vinnslu.';
+  return [
+    ['prent', 'Prent', soon],
+    ['vefsidugerd', 'Vefsíðugerð', soon],
+    ['um-mig', 'Um mig', soon],
+    ['karfa', 'Karfa', 'Karfan er tóm.'],
+    ['sending-og-skil', 'Sending & Skil', soon],
+    ['skilmalar', 'Skilmálar', soon],
+  ].map(([page, title, text]) => ({ params: { page }, props: { title, text } }));
+}
+const { title, text } = Astro.props;
+---
+<Base title={title}>
+  <section class="card">
+    <h1 class="display">{title}</h1>
+    <p class="lead">{text}</p>
+    <Button href="/">Til baka á forsíðu</Button>
+  </section>
+</Base>
+
+<style>
+  section { padding: 38px var(--gap) var(--gap); min-height: 50vh; }
+  .lead { margin: 16px 0 32px; }
+</style>

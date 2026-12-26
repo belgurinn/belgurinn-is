@@ -1,0 +1,33 @@
+:root {
+  --paper: #f2f1ee;
+  --ink: #1d1d24;
+  --red: #d73b47;
+  --red-dark: #b92d38;
+  --radius: 20px;
+  --radius-small: 10px;
+  --shadow: 0 8px 16px #1a1a180d;
+  --gap: 40px;
+}
+@media (max-width: 1100px) { :root { --gap: 24px; } }
+@media (max-width: 560px) { :root { --gap: 20px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: #000;
+  font-family: 'Figtree Variable', Figtree, system-ui, sans-serif;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 900; }
+ul { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.page { max-width: 1512px; margin: 0 auto; padding: var(--gap); }
+.page, main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
+.eyebrow { font-size: 1rem; line-height: 19px; }
+.display { font-size: clamp(2.25rem, 5.5vw, 3.5rem); line-height: 1.2; }
+.lead { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.5; }

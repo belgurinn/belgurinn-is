@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import Button from '../components/Button.astro';
+
+interface Props { title?: string; description?: string }
+const {
+  title,
+  description = 'Prent af ljósmyndum og prenthönnun, og vefir sem eru einfaldir, hraðir og endast.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} — Belgurinn` : 'Belgurinn — Ljósmyndir, prent og vefur'}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2f1ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#efni">Beint í efni</a>
+    <div class="page">
+      <header class="card bar">
+        <a class="logo" href="/"><img src="/logo.svg" alt="Belgurinn — forsíða" width="58" height="63" /></a>
+        <nav aria-label="Aðalvalmynd">
+          <a href="/prent">Prent</a>
+          <a href="/vefsidugerd">Vefsíðugerð</a>
+          <a href="/um-mig">Um mig</a>
+        </nav>
+        <Button href="/karfa" dark>Karfa — 0</Button>
+      </header>
+      <main id="efni"><slot /></main>
+      <footer class="card bar">
+        <a class="logo" href="/"><img src="/logo.svg" alt="Belgurinn — forsíða" width="58" height="63" /></a>
+        <div class="footer-links">
+          <span>© {new Date().getFullYear()}</span>
+          <a href="/sending-og-skil">Sending &amp; Skil</a>
+          <a href="/skilmalar">Skilmálar</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .bar { display: flex; align-items: center; min-height: 80px; padding: 8px 40px; font-size: 1.125rem; font-weight: 900; }
+  .logo { display: block; margin-right: auto; }
+  .logo img { display: block; }
+  nav, .footer-links { display: flex; flex-wrap: wrap; gap: 8px 66px; }
+  nav { margin-right: 81px; }
+  nav a, .footer-links a { text-decoration: none; padding: 6px 0; }
+  .footer-links span { padding: 6px 0; }
+  nav a:hover, .footer-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 8px; z-index: 2; background: #fff; padding: 8px; }
+  @media (max-width: 1000px) {
+    nav { gap: 8px 32px; margin-right: 32px; }
+    .footer-links { gap: 8px 32px; }
+  }
+  @media (max-width: 720px) {
+    .bar { padding: 8px 20px; flex-wrap: wrap; }
+    nav { order: 3; width: 100%; margin: 8px 0 4px; justify-content: space-between; gap: 8px 16px; }
+    .footer-links { gap: 0 20px; font-size: 1rem; justify-content: flex-end; max-width: 75%; }
+  }
+</style>
